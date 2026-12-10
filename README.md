@@ -1,6 +1,6 @@
 # DE10-Lite Smart Vending Machine
 
-A vending machine controller written in **VHDL** and implemented on the **Terasic DE10-Lite** FPGA board (Intel MAX 10, `10M50DAF484C7G`, 50 MHz clock). It takes coins through an IR sensor and an escrow servo gate, accepts a (demonstration-only) RFID card tap, lets the customer pick one of two products on a 4×4 keypad, drives two conveyor motors, confirms delivery with a second IR sensor, and shows status on a 16×2 I2C LCD, the board's 7-segment displays, LEDs and a buzzer.
+A vending machine controller written in **VHDL** and implemented on the **Terasic DE10-Lite** FPGA board (Intel MAX 10, `10M50DAF484C7G`, 50 MHz clock). It takes coins through an IR sensor and an escrow servo gate, accepts a RFID card tap, lets the customer pick one of two products on a 4×4 keypad, drives two conveyor belt motors, confirms delivery with a second IR sensor, and shows status on a 16×2 I2C LCD, the board's 7-segment displays and a buzzer.
 
 ## Demo video
 
@@ -10,14 +10,17 @@ A vending machine controller written in **VHDL** and implemented on the **Terasi
              the editor, wait for the link to appear, and keep that link on its own line.
              (GitHub allows 10 MB per video on a free account, 100 MB on paid.)
   Option B - YouTube:  [![Demo video](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
--->
-_Demo video coming soon._
+--> 
+
+https://github.com/user-attachments/assets/8d1b9a68-7a39-4c47-81a4-e873cb589ac3
+
+
 
 ## Features
 
 - **Two products** with different prices: product 1 = 2 coins, product 2 = 3 coins. Each starts with a stock of 2 items.
 - **Coin payment** with an escrow servo gate: coins wait in escrow, are accepted after a *proven* delivery, and are returned if the sale is cancelled. There is no change-making, so paying more than the price returns all coins.
-- **RFID card payment (mock)**: tapping a card with zero coin credit starts a sale. It is a demonstration, **not** a real bank transaction.
+- **RFID card payment**: tapping a card with zero coin credit starts a sale. It is a demonstration, **not** a real bank transaction.
 - **Delivery verification**: after the conveyor stops, the machine waits up to 5 s for the delivery IR sensor. No delivery means an `ERROR` state with a buzzer pattern.
 - **Safety and service**: a reed switch detects the service door. Opening it cuts the motors immediately and enters service mode, where keypad `D` restocks. `SW0` powers the machine on and off, and `KEY0` cancels the sale and clears errors.
 - **Noise-robust inputs**: synchronisers plus filters on the sensors and the door switch, so motor switching noise does not cause false events.
@@ -111,27 +114,3 @@ do simulate_final_video.do  ;# regression with a prepared waveform view
 sudo apt install ghdl
 bash scripts/run_ghdl_tests.sh
 ```
-
-This analyses the whole design and runs both testbenches. The same script runs on every push through GitHub Actions (`.github/workflows/simulate.yml`).
-
-## Repository layout
-
-```
-fpga/       VHDL sources, testbenches, ModelSim scripts and the Quartus project (.qpf/.qsf/.sdc)
-docs/       Hardware wiring and pin map
-scripts/    GHDL test runner
-.github/    CI workflow
-```
-
-## Status and known limitations
-
-- **Verified in simulation only**: the regression testbench and the LCD smoke test pass in GHDL. Behaviour on real hardware (belt timing, servo and motor power, sensor placement) needs bench tuning.
-- **RFID**: the RC522 driver is a provisional SPI poller. Card detection on real hardware has not been proven, and the payment itself is a mock.
-- **LCD**: the I2C master does not implement ACK checking, clock stretching or multi-master arbitration. Check the backpack's address, contrast and voltage levels (see the wiring notes).
-- **I2C voltage**: many LCD backpacks pull SDA/SCL up to 5 V, which is unsafe for the FPGA's 3.3 V pins without a level shifter.
-- No change-making: overpaying returns all coins.
-- The `tb_lcd_i2c` testbench prints `PASS` and then its own 65 ms watchdog raises an error anyway. The GHDL script stops the run before that point.
-
-## License
-
-No license has been chosen yet. Add a `LICENSE` file (for example MIT) before others reuse the code.

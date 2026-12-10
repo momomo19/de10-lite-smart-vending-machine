@@ -1,0 +1,204 @@
+set_global_assignment -name FAMILY "MAX 10"
+set_global_assignment -name DEVICE 10M50DAF484C7G
+set_global_assignment -name TOP_LEVEL_ENTITY vending_de10
+set_global_assignment -name VHDL_INPUT_VERSION VHDL_2008
+set_global_assignment -name STRATIX_DEVICE_IO_STANDARD "3.3-V LVTTL"
+set_global_assignment -name SDC_FILE vending_de10.sdc
+set_global_assignment -name VHDL_FILE sensor_input.vhd
+set_global_assignment -name VHDL_FILE keypad.vhd
+set_global_assignment -name VHDL_FILE vending_core_v2.vhd
+set_global_assignment -name VHDL_FILE servo_3pos_pwm.vhd
+set_global_assignment -name VHDL_FILE pcf8574_i2c_write.vhd
+set_global_assignment -name VHDL_FILE lcd_pcf8574_i2c.vhd
+set_global_assignment -name VHDL_FILE rc522_spi_reg.vhd
+set_global_assignment -name VHDL_FILE rc522_poll_uid.vhd
+set_global_assignment -name VHDL_FILE vending_de10.vhd
+set_location_assignment PIN_P11 -to clk50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk50
+set_location_assignment PIN_C10 -to on_sw
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to on_sw
+set_location_assignment PIN_B8 -to key0_n
+set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to key0_n
+set_location_assignment PIN_V10 -to keypad_row[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to keypad_row[0]
+set_location_assignment PIN_W10 -to keypad_row[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to keypad_row[1]
+set_location_assignment PIN_V9 -to keypad_row[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to keypad_row[2]
+set_location_assignment PIN_W9 -to keypad_row[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to keypad_row[3]
+set_location_assignment PIN_V8 -to keypad_col[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to keypad_col[0]
+set_location_assignment PIN_W8 -to keypad_col[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to keypad_col[1]
+set_location_assignment PIN_V7 -to keypad_col[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to keypad_col[2]
+set_location_assignment PIN_W7 -to keypad_col[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to keypad_col[3]
+set_location_assignment PIN_W6 -to token_in
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to token_in
+set_location_assignment PIN_V5 -to drop_in
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to drop_in
+set_location_assignment PIN_W5 -to door_in
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to door_in
+set_location_assignment PIN_AA15 -to motor_a_en
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to motor_a_en
+set_location_assignment PIN_AA14 -to motor_b_en
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to motor_b_en
+set_location_assignment PIN_W13 -to buzzer
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to buzzer
+set_location_assignment PIN_AB10 -to bonus_light[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to bonus_light[0]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to bonus_light[0]
+set_location_assignment PIN_AA10 -to bonus_light[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to bonus_light[1]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to bonus_light[1]
+set_location_assignment PIN_AA9 -to bonus_light[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to bonus_light[2]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to bonus_light[2]
+set_location_assignment PIN_Y8 -to bonus_light[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to bonus_light[3]
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to bonus_light[3]
+set_location_assignment PIN_A8 -to ledr[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ledr[0]
+set_location_assignment PIN_A9 -to ledr[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ledr[1]
+set_location_assignment PIN_A10 -to ledr[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ledr[2]
+set_location_assignment PIN_B10 -to ledr[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ledr[3]
+set_location_assignment PIN_D13 -to ledr[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to ledr[4]
+set_location_assignment PIN_C14 -to hex0[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex0[0]
+set_location_assignment PIN_E15 -to hex0[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex0[1]
+set_location_assignment PIN_C15 -to hex0[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex0[2]
+set_location_assignment PIN_C16 -to hex0[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex0[3]
+set_location_assignment PIN_E16 -to hex0[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex0[4]
+set_location_assignment PIN_D17 -to hex0[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex0[5]
+set_location_assignment PIN_C17 -to hex0[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex0[6]
+set_location_assignment PIN_D15 -to hex0[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex0[7]
+set_location_assignment PIN_C18 -to hex1[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex1[0]
+set_location_assignment PIN_D18 -to hex1[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex1[1]
+set_location_assignment PIN_E18 -to hex1[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex1[2]
+set_location_assignment PIN_B16 -to hex1[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex1[3]
+set_location_assignment PIN_A17 -to hex1[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex1[4]
+set_location_assignment PIN_A18 -to hex1[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex1[5]
+set_location_assignment PIN_B17 -to hex1[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex1[6]
+set_location_assignment PIN_A16 -to hex1[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex1[7]
+set_location_assignment PIN_B20 -to hex2[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex2[0]
+set_location_assignment PIN_A20 -to hex2[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex2[1]
+set_location_assignment PIN_B19 -to hex2[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex2[2]
+set_location_assignment PIN_A21 -to hex2[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex2[3]
+set_location_assignment PIN_B21 -to hex2[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex2[4]
+set_location_assignment PIN_C22 -to hex2[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex2[5]
+set_location_assignment PIN_B22 -to hex2[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex2[6]
+set_location_assignment PIN_A19 -to hex2[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex2[7]
+set_location_assignment PIN_F21 -to hex3[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex3[0]
+set_location_assignment PIN_E22 -to hex3[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex3[1]
+set_location_assignment PIN_E21 -to hex3[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex3[2]
+set_location_assignment PIN_C19 -to hex3[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex3[3]
+set_location_assignment PIN_C20 -to hex3[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex3[4]
+set_location_assignment PIN_D19 -to hex3[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex3[5]
+set_location_assignment PIN_E17 -to hex3[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex3[6]
+set_location_assignment PIN_D22 -to hex3[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex3[7]
+set_location_assignment PIN_F18 -to hex4[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex4[0]
+set_location_assignment PIN_E20 -to hex4[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex4[1]
+set_location_assignment PIN_E19 -to hex4[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex4[2]
+set_location_assignment PIN_J18 -to hex4[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex4[3]
+set_location_assignment PIN_H19 -to hex4[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex4[4]
+set_location_assignment PIN_F19 -to hex4[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex4[5]
+set_location_assignment PIN_F20 -to hex4[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex4[6]
+set_location_assignment PIN_F17 -to hex4[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex4[7]
+set_location_assignment PIN_J20 -to hex5[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex5[0]
+set_location_assignment PIN_K20 -to hex5[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex5[1]
+set_location_assignment PIN_L18 -to hex5[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex5[2]
+set_location_assignment PIN_N18 -to hex5[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex5[3]
+set_location_assignment PIN_M20 -to hex5[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex5[4]
+set_location_assignment PIN_N19 -to hex5[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex5[5]
+set_location_assignment PIN_N20 -to hex5[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex5[6]
+set_location_assignment PIN_L19 -to hex5[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to hex5[7]
+
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
+set_location_assignment PIN_W12 -to servo_pwm
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to servo_pwm
+
+# I2C LCD backpack: new ports; all original vending-machine pins unchanged.
+# JP1 physical position 18 = PIN_AB13 (SDA), 19 = PIN_AB12 (SCL).
+set_location_assignment PIN_AB13 -to lcd_sda
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to lcd_sda
+set_location_assignment PIN_AB12 -to lcd_scl
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to lcd_scl
+
+set_location_assignment PIN_Y7 -to rfid_ss_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rfid_ss_n
+
+set_location_assignment PIN_AA7 -to rfid_sck
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rfid_sck
+
+set_location_assignment PIN_Y6 -to rfid_mosi
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rfid_mosi
+
+set_location_assignment PIN_AA6 -to rfid_miso
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rfid_miso
+
+set_location_assignment PIN_Y5 -to rfid_rst
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rfid_rst
+
+# Avoid random RFID values when no reader is attached; connect module before testing.
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to rfid_miso
+
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to drop_in
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to token_in
+
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top

@@ -4,14 +4,6 @@ A vending machine controller written in **VHDL** and implemented on the **Terasi
 
 ## Demo video
 
-<!--
-  ADD YOUR VIDEO HERE (then delete the "coming soon" line below):
-  Option A - GitHub upload: on github.com click the pencil icon on this README, drag your .mp4 into
-             the editor, wait for the link to appear, and keep that link on its own line.
-             (GitHub allows 10 MB per video on a free account, 100 MB on paid.)
-  Option B - YouTube:  [![Demo video](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
---> 
-
 https://github.com/user-attachments/assets/8d1b9a68-7a39-4c47-81a4-e873cb589ac3
 
 
